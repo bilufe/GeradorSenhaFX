@@ -34,7 +34,7 @@ public class GeradorSenha extends Application {
 
 		TextField senhaGerada = new TextField();
 		senhaGerada.setEditable(false);
-		senhaGerada.setStyle("-fx-font-size: 20px; -fx-text-fill: blue; -fx-alignment: center;");
+		
 
 		Separator separator = new Separator();
 		separator.setMaxWidth(40);           // Limitar largura
@@ -45,9 +45,11 @@ public class GeradorSenha extends Application {
 		btnGerar.setStyle("fx-font-weight: bold");
 		btnGerar.setOnAction(e -> {
 			try {
+				senhaGerada.setStyle("-fx-font-size: 20px; -fx-text-fill: blue; -fx-alignment: center;");
 				senhaGerada.setText(gerarSenha(Integer.parseInt(textTamanho.getText())));
-			} catch (Exception ex){
-				senhaGerada.setText("ERRO: " + ex.getMessage());
+			} catch (NumberFormatException ex){
+				senhaGerada.setStyle("-fx-font-size: 12px; -fx-text-fill: red;");
+				senhaGerada.setText("ERRO: Comprimento inválido! " + ex.getMessage());
 			}
 		});
 
